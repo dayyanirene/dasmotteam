@@ -14,6 +14,30 @@
         .dark .glass { background: rgba(30, 41, 59, 0.75); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* CSS KHAS UNTUK CETAKAN PDF */
+        @media print {
+            aside, header, #bottom-nav, .no-print {
+                display: none !important;
+            }
+            main {
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #content-view {
+                max-w: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .bg-white, .dark\:bg-slate-900 {
+                background: transparent !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
     </style>
     
     <script>
@@ -117,7 +141,7 @@
 
                 <div class="border-t border-slate-200 dark:border-slate-800 pt-4 flex flex-col gap-3">
                     <div class="flex items-center gap-3 px-2">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" id="user-avatar" class="w-10 h-10 rounded-full border-2 border-brand-500 object-cover" alt="Profile">
+                        <img src="https://images.unsplash.com/photo-1534527741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" id="user-avatar" class="w-10 h-10 rounded-full border-2 border-brand-500 object-cover" alt="Profile">
                         <div class="overflow-hidden">
                             <h4 class="font-semibold text-sm truncate" id="user-display-name">Aisyah Humaira</h4>
                             <p class="text-xs text-slate-400 truncate" id="user-display-email">aisyah@dasmot.com</p>
@@ -160,35 +184,6 @@
 
             <nav id="bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 glass dark:glass border-t border-slate-200 dark:border-slate-800 flex justify-around py-2 z-40">
             </nav>
-        </div>
-    </div>
-
-    <div id="add-staff-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl shadow-2xl p-6 space-y-4">
-            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
-                <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100">Tambah Staf Baharu</h3>
-                <button onclick="closeAddStaffModal()" class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full flex items-center justify-center">
-                    <span class="material-symbols-rounded">close</span>
-                </button>
-            </div>
-            <div class="space-y-3 text-xs md:text-sm">
-                <div>
-                    <label class="block text-xs font-medium text-slate-500 mb-1">Nama Penuh</label>
-                    <input type="text" id="staff-name" placeholder="Contoh: Muhammad Ali" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-500 mb-1">Jabatan / Bahagian</label>
-                    <input type="text" id="staff-dept" placeholder="Contoh: Sumber Manusia" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-500 mb-1">Gred / Jawatan</label>
-                    <input type="text" id="staff-grade" placeholder="Contoh: Gred M4" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500">
-                </div>
-            </div>
-            <div class="pt-2 flex gap-3">
-                <button onclick="closeAddStaffModal()" class="flex-1 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-semibold rounded-xl text-xs transition">Batal</button>
-                <button onclick="simpanStafBaharu()" class="flex-1 py-2 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-xl text-xs shadow-md transition">Simpan Staf</button>
-            </div>
         </div>
     </div>
 
@@ -292,15 +287,12 @@
                 { date: '2026-06-30', checkIn: '09:15 AM', checkOut: '--:--', status: 'Lewat' }
             ],
             leaves: [
-                { id: 1, type: 'Cuti Tahunan', date: '2026-07-05', duration: '2 Hari', status: 'Dalam Proses' },
-                { id: 2, type: 'Cuti Sakit', date: '2026-06-12', duration: '1 Hari', status: 'Diluluskan' }
+                { id: 1, type: 'Cuti Tahunan', date: '2026-07-05', duration: '2 Hari', status: 'Dalam Proses', document: 'Tiada' },
+                { id: 2, type: 'Cuti Sakit', date: '2026-06-12', duration: '1 Hari', status: 'Diluluskan', document: 'mc_klinik.pdf' }
             ],
             claims: [
                 { id: 101, type: 'Petrol', amount: 'RM 85.00', date: '2026-06-25', status: 'Diluluskan' },
                 { id: 102, type: 'Parking', amount: 'RM 12.00', date: '2026-06-28', status: 'Dalam Proses' }
-            ],
-            staffs: [
-                { id: 1, name: 'Khairul Anwar', dept: 'Jabatan Operasi', grade: 'Gred M4', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop' }
             ]
         };
 
@@ -398,21 +390,20 @@
             const sidebarContainer = document.getElementById('sidebar-menu');
             const bottomContainer = document.getElementById('bottom-nav');
             
-            if (sidebarContainer) sidebarContainer.innerHTML = '';
-            if (bottomContainer) bottomContainer.innerHTML = '';
+            sidebarContainer.innerHTML = '';
+            bottomContainer.innerHTML = '';
             
             currentMenus.forEach(menu => {
                 // Render Sidebar Layout Template
-                if (sidebarContainer) {
-                    const sbBtn = document.createElement('button');
-                    sbBtn.className = `w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm text-left transition ${window.state.currentView === menu.id ? 'bg-brand-500 text-white shadow-md' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
-                    sbBtn.innerHTML = `<span class="material-symbols-rounded text-xl">${menu.icon}</span> ${menu.label}`;
-                    sbBtn.onclick = () => navigateTo(menu.id);
-                    sidebarContainer.appendChild(sbBtn);
-                }
+                const sbBtn = document.createElement('button');
+                sbBtn.className = `w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm text-left transition ${window.state.currentView === menu.id ? 'bg-brand-500 text-white shadow-md' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                sbBtn.innerHTML = `<span class="material-symbols-rounded text-xl">${menu.icon}</span> ${menu.label}`;
+                sbBtn.onclick = () => navigateTo(menu.id);
+                sidebarContainer.appendChild(sbBtn);
                 
                 // Render Bottom Bar Layout for smartphone mobile UI architecture constraint
-                if (bottomContainer && currentMenus.indexOf(menu) < 4) {
+                // Render only first 4 tracking menus for mobile clarity view space
+                if (currentMenus.indexOf(menu) < 4) {
                     const bbBtn = document.createElement('button');
                     bbBtn.className = `flex flex-col items-center gap-0.5 text-center flex-1 py-1 ${window.state.currentView === menu.id ? 'text-brand-500 font-semibold' : 'text-slate-400'}`;
                     bbBtn.innerHTML = `<span class="material-symbols-rounded text-xl">${menu.icon}</span><span class="text-[10px]">${menu.label.split(' ')[0]}</span>`;
@@ -422,13 +413,11 @@
             });
             
             // Add a permanent profile settings configuration button for cross compatibility
-            if (bottomContainer) {
-                const chatBbBtn = document.createElement('button');
-                chatBbBtn.className = 'flex flex-col items-center gap-0.5 text-center flex-1 py-1 text-slate-400';
-                chatBbBtn.innerHTML = '<span class="material-symbols-rounded text-xl">forum</span><span class="text-[10px]">Mesej</span>';
-                chatBbBtn.onclick = () => document.getElementById('chat-modal').classList.remove('hidden');
-                bottomContainer.appendChild(chatBbBtn);
-            }
+            const chatBbBtn = document.createElement('button');
+            chatBbBtn.className = 'flex flex-col items-center gap-0.5 text-center flex-1 py-1 text-slate-400';
+            chatBbBtn.innerHTML = '<span class="material-symbols-rounded text-xl">forum</span><span class="text-[10px]">Mesej</span>';
+            chatBbBtn.onclick = () => document.getElementById('chat-modal').classList.remove('hidden');
+            bottomContainer.appendChild(chatBbBtn);
         }
 
         window.navigateTo = function(viewId) {
@@ -468,10 +457,6 @@
                     break;
                 case 'sahkan_cuti':
                     renderSahkanCutiModule(mainContentArea);
-                    break;
-                // Views for Super Admin
-                case 'urus_syarikat':
-                    renderUrusSyarikatModule(mainContentArea);
                     break;
                 default:
                     mainContentArea.innerHTML = `
@@ -569,8 +554,8 @@
             container.innerHTML = `
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100">Analitik Pentadbiran & Operasi Majikan</h2>
-                    <div class="flex items-center gap-2">
-                        <button onclick="alert('Exporting PDF...')" class="px-3 py-1.5 bg-white border border-slate-200 text-xs rounded-xl flex items-center gap-1 text-slate-700 font-medium dark:bg-slate-900 dark:border-slate-800 dark:text-slate-300"><span class="material-symbols-rounded text-sm">picture_as_pdf</span> Cetak PDF</button>
+                    <div class="flex items-center gap-2 no-print">
+                        <button onclick="window.print()" class="px-3 py-1.5 bg-white border border-slate-200 text-xs rounded-xl flex items-center gap-1 text-slate-700 font-medium dark:bg-slate-900 dark:border-slate-800 dark:text-slate-300"><span class="material-symbols-rounded text-sm">picture_as_pdf</span> Cetak PDF</button>
                         <button onclick="alert('Exporting Excel...')" class="px-3 py-1.5 bg-white border border-slate-200 text-xs rounded-xl flex items-center gap-1 text-slate-700 font-medium dark:bg-slate-900 dark:border-slate-800 dark:text-slate-300"><span class="material-symbols-rounded text-sm">table_view</span> Excel</button>
                     </div>
                 </div>
@@ -619,7 +604,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800">
+                        <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800 no-print">
                             <button onclick="triggerAIChat()" class="w-full py-2 bg-gradient-to-r from-brand-600 to-brand-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2"><span class="material-symbols-rounded text-base">smart_toy</span> Jana Ringkasan Gaji AI (Payroll Insight)</button>
                         </div>
                     </div>
@@ -628,25 +613,22 @@
             
             // Build dynamic javascript visual graphics with delay interval cycle loop safely
             setTimeout(() => {
-                const chartCanvas = document.getElementById('employerChart');
-                if (chartCanvas) {
-                    const ctx = chartCanvas.getContext('2d');
-                    new Chart(ctx, {
-                        type: 'line',
-                        data: {
-                            labels: ['Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat'],
-                            datasets: [{
-                                label: 'Kadar Peratusan Hadir %',
-                                data: [96, 94, 98, 92, 89],
-                                borderColor: '#1565C0',
-                                backgroundColor: 'rgba(21, 101, 192, 0.1)',
-                                fill: true,
-                                tension: 0.3
-                            }]
-                        },
-                        options: { responsive: true, maintainAspectRatio: false }
-                    });
-                }
+                const ctx = document.getElementById('employerChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat'],
+                        datasets: [{
+                            label: 'Kadar Peratusan Hadir %',
+                            data: [96, 94, 98, 92, 89],
+                            borderColor: '#1565C0',
+                            backgroundColor: 'rgba(21, 101, 192, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
             }, 100);
         }
 
@@ -790,6 +772,18 @@
                             <label class="block text-xs text-slate-400 mb-1">Tarikh Mula</label>
                             <input type="date" id="leave-date" class="w-full p-2 text-sm bg-slate-50 dark:bg-slate-800 rounded-xl focus:outline-none border border-slate-200 dark:border-slate-700">
                         </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Tarikh Tamat</label>
+                            <input type="date" id="leave-end-date" class="w-full p-2 text-sm bg-slate-50 dark:bg-slate-800 rounded-xl focus:outline-none border border-slate-200 dark:border-slate-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Dokumen Sokongan (Sijil Sakit / Resit dll)</label>
+                            <div onclick="document.getElementById('leave-document-file').click()" class="border-2 border-dashed border-slate-200 dark:border-slate-700 p-3 rounded-xl text-center cursor-pointer text-slate-400 hover:text-brand-500 transition">
+                                <span class="material-symbols-rounded text-xl">upload_file</span>
+                                <p class="text-[11px] mt-1" id="file-upload-status">Klik untuk muat naik dokumen</p>
+                            </div>
+                            <input type="file" id="leave-document-file" class="hidden" onchange="handleFileChange(this)">
+                        </div>
                         <button onclick="mohonCutiKakitangan()" class="w-full py-2 bg-brand-500 text-white text-xs font-bold rounded-xl shadow hover:bg-brand-600 transition">Hantar Borang Cuti</button>
                     </div>
 
@@ -802,19 +796,41 @@
             refreshCutiList();
         }
 
+        window.handleFileChange = function(input) {
+            const statusEl = document.getElementById('file-upload-status');
+            if (input.files && input.files.length > 0) {
+                statusEl.innerText = `Dipilih: ${input.files[0].name}`;
+                statusEl.classList.add('text-brand-500', 'font-semibold');
+            } else {
+                statusEl.innerText = "Klik untuk muat naik dokumen";
+                statusEl.classList.remove('text-brand-500', 'font-semibold');
+            }
+        };
+
         window.mohonCutiKakitangan = function() {
             const tipe = document.getElementById('leave-type').value;
-            const tgl = document.getElementById('leave-date').value || '2026-07-10';
+            const tglMula = document.getElementById('leave-date').value || '2026-07-10';
+            const tglTamat = document.getElementById('leave-end-date').value || '2026-07-11';
+            const fileInput = document.getElementById('leave-document-file');
+            const namaFail = fileInput.files.length > 0 ? fileInput.files[0].name : 'Tiada Dokumen';
+            
+            // Hitung anggaran durasi hari secara ringkas
+            const d1 = new Date(tglMula);
+            const d2 = new Date(tglTamat);
+            const diffTime = Math.abs(d2 - d1);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+            const durasiStr = isNaN(diffDays) ? '1 Hari' : `${diffDays} Hari`;
             
             window.state.leaves.unshift({
                 id: Date.now(),
                 type: tipe,
-                date: tgl,
-                duration: '1 Hari',
-                status: 'Dalam Proses'
+                date: `${tglMula} hingga ${tglTamat}`,
+                duration: durasiStr,
+                status: 'Dalam Proses',
+                document: namaFail
             });
             
-            alert('Permohonan cuti anda berjaya dihantar ke Cloud Firestore dan sedang menanti kelulusan majikan.');
+            alert('Permohonan cuti anda berjaya dihantar ke Cloud Firestore bersama dokumen sokongan dan sedang menanti kelulusan majikan.');
             refreshCutiList();
         };
 
@@ -826,6 +842,7 @@
                         <div>
                             <p class="font-bold">${l.type}</p>
                             <p class="text-slate-400">Tarikh: ${l.date} (${l.duration})</p>
+                            <p class="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5"><span class="material-symbols-rounded text-sm">attach_file</span> Dokumen: ${l.document || 'Tiada'}</p>
                         </div>
                         <span class="px-2 py-0.5 ${l.status === 'Diluluskan' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'} font-semibold rounded text-[10px]">${l.status}</span>
                     </div>
@@ -912,7 +929,7 @@
                             <h3 class="font-bold text-base text-brand-600">DASMOT TEAM SDN BHD</h3>
                             <p class="text-[11px] text-slate-400">Penyata Gaji Kakitangan Rasmi</p>
                         </div>
-                        <button onclick="alert('Memuat turun PDF Penyata Gaji...')" class="px-3 py-1 bg-brand-500 text-white rounded-lg text-xs font-bold flex items-center gap-1"><span class="material-symbols-rounded text-sm">download</span> Muat Turun PDF</button>
+                        <button onclick="window.print()" class="px-3 py-1 bg-brand-500 text-white rounded-lg text-xs font-bold flex items-center gap-1 no-print"><span class="material-symbols-rounded text-sm">download</span> Muat Turun PDF</button>
                     </div>
 
                     <div class="space-y-2 text-xs">
@@ -963,80 +980,23 @@
             container.innerHTML = `
                 <div class="flex justify-between items-center">
                     <h2 class="text-xl font-bold">Pengurusan Fail & Rekod Staf Syarikat</h2>
-                    <button onclick="openAddStaffModal()" class="px-3 py-1.5 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow transition">
-                        <span class="material-symbols-rounded text-sm">person_add</span> Tambah Staf
-                    </button>
+                    <button onclick="alert('Borang Tambah Staf Baharu diaktifkan...')" class="px-3 py-1.5 bg-brand-500 text-white rounded-xl text-xs font-bold flex items-center gap-1"><span class="material-symbols-rounded text-sm">person_add</span> Tambah Staf</button>
                 </div>
-                <div class="p-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 mt-4">
-                    <div class="space-y-3" id="staff-list-container">
+                <div class="p-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+                    <div class="space-y-3">
+                        <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl flex justify-between items-center text-xs">
+                            <div class="flex items-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" class="w-8 h-8 rounded-full object-cover">
+                                <div><p class="font-bold">Khairul Anwar</p><p class="text-slate-400">Jabatan Operasi | Gred M4</p></div>
+                            </div>
+                            <div class="flex gap-1">
+                                <button onclick="alert('Edit')" class="px-2 py-1 bg-slate-200 text-slate-800 rounded text-[10px]">Edit</button>
+                                <button onclick="alert('Padam')" class="px-2 py-1 bg-rose-500 text-white rounded text-[10px]">Gantung</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             `;
-            refreshStaffList();
-        }
-
-        // --- EXPOSE EXPLICITLY TO GLOBAL WINDOW FOR MODULE INTEROP ---
-        window.openAddStaffModal = function() {
-            document.getElementById('add-staff-modal').classList.remove('hidden');
-        };
-
-        window.closeAddStaffModal = function() {
-            document.getElementById('add-staff-modal').classList.add('hidden');
-            document.getElementById('staff-name').value = '';
-            document.getElementById('staff-dept').value = '';
-            document.getElementById('staff-grade').value = '';
-        };
-
-        window.simpanStafBaharu = function() {
-            const name = document.getElementById('staff-name').value.trim();
-            const dept = document.getElementById('staff-dept').value.trim();
-            const grade = document.getElementById('staff-grade').value.trim();
-
-            if (!name || !dept || !grade) {
-                alert('Sila isi semua maklumat staf.');
-                return;
-            }
-
-            window.state.staffs.push({
-                id: Date.now(),
-                name: name,
-                dept: dept,
-                grade: grade,
-                avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop'
-            });
-
-            alert('Staf baharu berjaya ditambahkan ke dalam senarai memori simulasi.');
-            window.closeAddStaffModal();
-            refreshStaffList();
-        };
-
-        window.gantungStaf = function(id) {
-            window.state.staffs = window.state.staffs.filter(s => s.id !== id);
-            alert('Akaun staf telah berjaya digantung / dikeluarkan.');
-            refreshStaffList();
-        };
-
-        function refreshStaffList() {
-            const container = document.getElementById('staff-list-container');
-            if (!container) return;
-
-            if (window.state.staffs.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Tiada rekod staf ditemui.</p>`;
-                return;
-            }
-
-            container.innerHTML = window.state.staffs.map(s => `
-                <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl flex justify-between items-center text-xs">
-                    <div class="flex items-center gap-3">
-                        <img src="${s.avatar}" class="w-8 h-8 rounded-full object-cover">
-                        <div><p class="font-bold">${s.name}</p><p class="text-slate-400">${s.dept} | ${s.grade}</p></div>
-                    </div>
-                    <div class="flex gap-1">
-                        <button onclick="alert('Fungsi kemaskini profil sedang diproses.')" class="px-2 py-1 bg-slate-200 text-slate-800 rounded text-[10px]">Edit</button>
-                        <button onclick="gantungStaf(${s.id})" class="px-2 py-1 bg-rose-500 text-white rounded text-[10px]">Gantung</button>
-                    </div>
-                </div>
-            `).join('');
         }
 
         function renderSahkanCutiModule(container) {
@@ -1053,23 +1013,6 @@
                             <button onclick="alert('Cuti Kakitangan Diluluskan.'); navigateTo('dashboard');" class="px-3 py-1.5 bg-emerald-500 text-white font-bold rounded-lg text-[11px]">Sahkan Cuti</button>
                             <button onclick="alert('Cuti Kakitangan Ditolak.'); navigateTo('dashboard');" class="px-3 py-1.5 bg-rose-500 text-white font-bold rounded-lg text-[11px]">Tolak / Reject</button>
                         </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderUrusSyarikatModule(container) {
-            container.innerHTML = `
-                <h2 class="text-xl font-bold">Sistem Kawalan Pengesahan Klien Korporat B2B</h2>
-                <p class="text-xs text-slate-400">Menu pemantauan global super admin untuk mengaktifkan atau menggantung lesen langganan syarikat klien.</p>
-                
-                <div class="p-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-3">
-                    <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl flex justify-between items-center text-xs">
-                        <div>
-                            <p class="font-bold text-sm">Malayan Banking Corporate Suite</p>
-                            <p class="text-slate-400">Kemasukan: 12 Syarikat Berdaftar di bawah Kumpulan</p>
-                        </div>
-                        <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-bold rounded text-[10px]">LESEN AKTIF</span>
                     </div>
                 </div>
             `;
@@ -1120,7 +1063,7 @@
                 if (promptValue.includes('cuti')) {
                     responseText = "Analisis AI Cuti: Trend menunjukkan permohonan cuti meningkat menjelang minggu pertama Julai 2026 bersempena cuti persekolahan. Disyorkan pengurus menyemak kuota pasukan.";
                 } else if (promptValue.includes('gaji') || promptValue.includes('payroll')) {
-                    responseText = "Analisis AI Payroll: Tiada ralat pematuhan PCB dikesan untuk kitaran bulan Jun 2026. Semua sumbangan caruman KWSP & SOCSO berada di landasan yang betul.";
+                    responseText = "Analisis AI Payroll: Tiada ralat pematuhan PCB dikesan untuk kitaran bulan Jun 2026. Semua sumbangan caruman KWSP & SOCSO berada di landasan yang bebahagi.";
                 }
                 
                 aiDiv.innerHTML = `
